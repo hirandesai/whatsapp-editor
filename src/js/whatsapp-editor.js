@@ -119,6 +119,9 @@
         };
 
         function prepareFormattedContent(htmlContent) {
+            if (!settings.html_content) {
+                htmlContent = htmlContent.replace(/<div><(b|i|strike)><br\s*\/?><\/\1><\/div>/gi, '\n');
+            }
             htmlContent = htmlContent
                 .replace(/<b>|<\/b>/g, '*') // BOLD
                 .replace(/<i>|<\/i>/g, '_') // Italic
